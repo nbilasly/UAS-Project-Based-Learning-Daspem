@@ -46,3 +46,35 @@ function cariProduk(nama: string): Produk | null {
     }
     return null;
 }
+// FUNCTION 2: MENGHITUNG TOTAL
+function hitungTotal(harga: number, jumlah: number): number {
+    return harga * jumlah;
+}
+
+// FUNCTION 3: MENGHITUNG LAPORAN
+function hitungLaporan(
+    jenis: string,
+    tanggal: string,
+    bulan: number,
+    tahun: number
+): number {
+    let hasil = 0;
+
+    for (const data of dataPenjualan) {
+        const tanggalData = new Date(data.tanggal + "T00:00:00");
+
+        if (jenis === "HARIAN" && data.tanggal === tanggal) {
+            hasil += data.total;
+        } else if (
+            jenis === "BULANAN" &&
+            tanggalData.getMonth() + 1 === bulan &&
+            tanggalData.getFullYear() === tahun
+        ) {
+            hasil += data.total;
+        }
+    }
+
+    return hasil;
+}
+
+//
