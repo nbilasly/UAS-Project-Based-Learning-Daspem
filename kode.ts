@@ -81,9 +81,9 @@ function hitungLaporan(
 async function catatTransaksi(): Promise<void> {
     console.log("\n=== DAFTAR PRODUK ===");
 
-    for (const produk of daftarProduk) {
+  for (const produk of daftarProduk) {
         console.log(
-            ${produk.namaProduk} | ${produk.jenisProduk} | Rp${produk.harga}
+            `${produk.namaProduk} | ${produk.jenisProduk} | Rp${produk.harga}`
         );
     }
 
