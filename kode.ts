@@ -131,3 +131,71 @@ async function catatTransaksi(): Promise<void> {
         console.log("Pencatatan dibatalkan.");
     }
 }
+
+// PROSEDUR 2: RIWAYAT PENJUALAN
+function tampilRiwayat(): void {
+    console.log("\n=== RIWAYAT PENJUALAN ===");
+
+    if (dataPenjualan.length === 0) {
+        console.log("Belum ada data penjualan.");
+        return;
+    }
+
+    for (const data of dataPenjualan) {
+        console.log("--------------------------------");
+        console.log("Tanggal:", data.tanggal);
+        console.log("Nama Produk:", data.namaProduk);
+        console.log("Jenis Produk:", data.jenisProduk);
+        console.log("Jumlah Terjual:", data.jumlah);
+        console.log("Total Penjualan: Rp" + data.total);
+    }
+}
+
+// PROSEDUR 3: LAPORAN PENJUALAN
+async function lihatLaporan(): Promise<void> {
+    console.log("\n=== LAPORAN PENJUALAN ===");
+    console.log("1. Laporan Harian");
+    console.log("2. Laporan Bulanan");
+
+    const pilihan = (await tanya("Pilih laporan: ")).trim();
+    let hasilLaporan = 0;
+
+    if (pilihan === "1") {
+        const tanggal = (await tanya("Masukkan tanggal (YYYY-MM-DD): ")).trim();
+        const tanggalValid = new Date(tanggal + "T00:00:00");
+
+        if (
+            !/^\d{4}-\d{2}-\d{2}$/.test(tanggal) ||
+            isNaN(tanggalValid.getTime()) ||
+            tanggalValid.toISOString().slice(0, 10) !== tanggal
+        ) {
+            console.log("Tanggal tidak valid!");
+            return;
+        }
+
+        hasilLaporan = hitungLaporan("HARIAN", tanggal, 0, 0);
+
+    } else if (pilihan === "2") {
+        const bulan = Number(await tanya("Masukkan bulan (1-12): "));
+        const tahun = Number(await tanya("Masukkan tahun: "));
+
+        if (
+            !Number.isInteger(bulan) ||
+            bulan < 1 ||
+            bulan > 12 ||
+            !Number.isInteger(tahun) ||
+            tahun <= 0
+        ) {
+            console.log("Bulan atau tahun tidak valid!");
+            return;
+        }
+
+        hasilLaporan = hitungLaporan("BULANAN", "", bulan, tahun);
+
+    } else {
+        console.log("Pilihan laporan tidak valid!");
+        return;
+    }
+
+    console.log("\nTotal Penjualan: Rp" + hasilLaporan);
+}
