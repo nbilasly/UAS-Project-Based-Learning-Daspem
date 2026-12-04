@@ -201,46 +201,4 @@ async function lihatLaporan(): Promise<void> {
     console.log("\nTotal Penjualan: Rp" + hasilLaporan);
 }
 
-// PROGRAM UTAMA
-async function main(): Promise<void> {
-    let pilihMenu = "";
 
-    do {
-        console.log("\n==================================");
-        console.log(" SISTEM PENCATATAN PENJUALAN BUAH");
-        console.log("==================================");
-        console.log("1. Catat Transaksi Penjualan");
-        console.log("2. Riwayat Penjualan");
-        console.log("3. Laporan Penjualan");
-        console.log("0. Keluar");
-        console.log("==================================");
-
-        pilihMenu = (await tanya("Pilih menu (0-3): ")).trim();
-
-        switch (pilihMenu) {
-            case "1":
-                await catatTransaksi();
-                break;
-
-            case "2":
-                tampilRiwayat();
-                break;
-
-            case "3":
-                await lihatLaporan();
-                break;
-
-            case "0":
-                console.log("Program selesai. Terima kasih!");
-                break;
-
-            default:
-                console.log("Menu tidak valid! Pilih angka 0 sampai 3.");
-                break;
-        }
-
-    } while (pilihMenu !== "0");
-    rl.close();
-}
-
-main();
